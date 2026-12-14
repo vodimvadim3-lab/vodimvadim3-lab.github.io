@@ -1,5 +1,6 @@
 """Small data tools. Run python tools.py --help for usage."""
 import argparse
+import sys
 import json
 import re
 from collections import Counter
@@ -29,6 +30,8 @@ def words(text):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["catalog", "words"])
     parser.add_argument("file", type=Path)
@@ -38,3 +41,4 @@ if __name__ == "__main__":
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))
+
