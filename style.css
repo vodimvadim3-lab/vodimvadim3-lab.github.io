@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{background:#f7f6ef;color:#1b1b19;font:16px Arial,sans-serif;width:min(90%,1150px);margin:auto}
+header,footer{display:flex;align-items:center;gap:4vw;padding:24px 0;border-bottom:1px solid #bbb9b0}
+strong{margin-right:auto;display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1px}
+b,span{color:#fc5620}b{font-size:36px}
+a{color:inherit;text-decoration:none;font-weight:bold}
+a:hover{text-decoration:underline}
+section,.cards{display:grid;grid-template-columns:58% 42%;align-items:center;padding:5vw 0}
+svg{width:100%}
+small{font: bold 13px Consolas,monospace;letter-spacing:1px}
+h1{font-size:clamp(42px,7.4vw,95px);letter-spacing:-.075em;line-height:.96;margin:25px 0}
+p{font-size:19px;color:#53534d;max-width:480px;line-height:1.5}
+.cta,button{display:inline-block;background:#1b1b19;color:white;border:none;padding:17px 23px;border-radius:9px;font:bold 16px Arial;cursor:pointer;margin-top:12px}
+.cta:hover,button:hover{background:#ff632d;color:black;text-decoration:none}
+h2{border-top:1px solid #bbb9b0;padding-top:36px;font-size:44px;letter-spacing:-2px;margin:0}
+.cards{grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;padding:30px 0}
+article{background:#e5e9db;padding:32px;border-radius:20px;min-width:0}
+article+article{background:#e4e3fa}
+h3{font-size:32px;letter-spacing:-1px;margin:24px 0 0}
+article p{font-size:16px;min-height:72px}
+textarea,output{display:block;width:100%;font:16px/1.5 Consolas,monospace;border:none;border-radius:9px;padding:14px;resize:vertical;min-height:112px;background:#ffffffb8}
+output{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px;background:transparent;padding:0;min-height:0}
+footer{justify-content:space-between;font-size:14px}
+@media(max-width:760px){section,.cards{grid-template-columns:100%;gap:25px}section{padding:42px 0}h1{font-size:12vw}svg{width:80%;max-width:340px;margin:auto}article{padding:20px}header{font-size:13px}strong{font-size:17px;gap:4px}b{font-size:24px}footer{display:block;line-height:2}footer a{display:block}}
+.feature{margin-top:30px;background:#ffdeca;padding:clamp(20px,4vw,48px);border-radius:20px}.feature p{max-width:680px}

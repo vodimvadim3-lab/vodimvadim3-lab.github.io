@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поток · Доска заявок</title>
+<style>
+*{box-sizing:border-box}body{margin:5vw;background:#f7f6ef;color:#20221f;font:16px Arial}
+h1{font-size:clamp(36px,6vw,78px);letter-spacing:-.06em;margin-bottom:10px}
+form,main{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:30px}
+input,button,select{font:inherit;border:1px solid #ccc;padding:12px;border-radius:9px}
+input[type=text]{flex:1;min-width:0}button{background:#20221f;color:white;cursor:pointer}
+main{align-items:stretch}section{flex:1 1 270px;background:#e6e5fa;padding:20px;border-radius:18px;min-width:0}
+section:nth-child(2){background:#ffdfc8}section:last-child{background:#dce9d5}
+h2{font-size:20px}article{margin:14px 0;background:white;border-radius:12px;padding:18px;overflow-wrap:anywhere}
+small{font-weight:bold;color:#93421c}p{line-height:1.45}select{width:100%;background:#fafaf7}
+output{color:#982500} @media(max-width:600px){input[type=text]{flex-basis:100%}}
+</style>
+<h1>Поток<span style="color:#ff632d">.</span></h1>
+<p id="info"></p>
+<form>
+<input type="text" required maxlength="120" pattern=".*\S.*" placeholder="Что нужно сделать?" aria-label="Название заявки">
+<label><input type="checkbox"> Срочно</label>
+<button>Добавить +</button>
+</form>
+<output role="alert"></output>
+<main></main>
+<script>
+const states = ['Новая','В работе','Готово']
+const demo = location.pathname.endsWith('board.html')
+const form = document.querySelector('form')
+const board = document.querySelector('main')
+const message = document.querySelector('output')
+document.querySelector('#info').textContent = demo ? 'Демо · Заявки сохраняются в этом браузере' : 'Заявки · Python + SQLite'
+const key = 'flow-board-v1'
+async function api(path='', method='GET', body) {
+  const response = await fetch('/api/tickets'+path, {
+    method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+  })
+  if (!response.ok) throw Error('Ошибка сервера ' + response.status)
+  if (method==='GET') return response.json()
+}
+async function refresh(change) {
+  message.textContent = ''
+  try {
+    let rows
+    if (demo) {
+      rows = JSON.parse(localStorage.getItem(key)) ?? [
+        {id:1,title:'Проверить выгрузку цен',state:states[0],urgent:true},
+        {id:2,title:'Обновить каталог',state:states[1]},
+        {id:3,title:'Подготовить отчёт',state:states[2]}]
+      if (change?.id) rows.find(row=>row.id===change.id).state = change.state
+      else if (change) rows.push({...change,id:rows.length+1,state:states[0]})
+      localStorage.setItem(key,JSON.stringify(rows))
+      rows.sort((a,b)=>Number(!!b.urgent)-Number(!!a.urgent)||b.id-a.id)
+    } else {
+      if (change?.id) await api('/'+change.id,'PATCH',{state:change.state})
+      else if (change) await api('','POST',change)
+      rows = await api()
+    }
+    board.replaceChildren()
+    for (const state of states) {
+      const column = document.createElement('section')
+      const list = rows.filter(row=>row.state===state)
+      const title = document.createElement('h2')
+      title.textContent = state + ' · ' + list.length
+      column.append(title)
+      for (const row of list) {
+        const card = document.createElement('article')
+        const label = document.createElement('small')
+        label.textContent = '#' + row.id + (row.urgent?'   ● СРОЧНО':'')
+        const text = document.createElement('p')
+        text.textContent = row.title
+        const select = document.createElement('select')
+        select.setAttribute('aria-label','Статус заявки '+row.id)
+        states.forEach(s=>select.add(new Option(s,s,false,s===state)))
+        select.onchange = () => {
+          const next = select.value
+          select.value = state
+          refresh({id:row.id,state:next})
+        }
+        card.append(label,text,select)
+        column.append(card)
+      }
+      board.append(column)
+    }
+    return true
+  } catch (error) {
+    message.textContent = 'Не удалось обновить доску. ' + error.message
+  }
+}
+form.onsubmit = async event => {
+  event.preventDefault()
+  const [title,urgent,submit] = form.elements
+  submit.disabled = true
+  if (await refresh({title:title.value.trim(),urgent:urgent.checked})) form.reset()
+  submit.disabled = false
+}
+refresh()
+</script>
+</html>
