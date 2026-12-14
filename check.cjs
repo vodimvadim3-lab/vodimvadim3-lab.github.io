@@ -10,6 +10,8 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve('index.
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto(url)
+ assert.equal(await p.locator('.case img').evaluateAll(imgs=>imgs.filter(i=>i.naturalWidth>0).length),2)
+ assert.match(await p.locator('.contact').getAttribute('href'),/^mailto:racccon1532@gmail[.]com/)
  const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  await fits()
  for(const btn of await p.locator('button').all())await btn.click()

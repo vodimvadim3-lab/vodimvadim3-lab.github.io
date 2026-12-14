@@ -23,3 +23,8 @@ output{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px;background:tr
 footer{justify-content:space-between;font-size:14px}
 @media(max-width:760px){section,.cards{grid-template-columns:100%;gap:25px}section{padding:42px 0}h1{font-size:12vw}svg{width:80%;max-width:340px;margin:auto}article{padding:20px}header{font-size:13px}strong{font-size:17px;gap:4px}b{font-size:24px}footer{display:block;line-height:2}footer a{display:block}}
 .feature{margin-top:30px;background:#ffdeca;padding:clamp(20px,4vw,48px);border-radius:20px}.feature p{max-width:680px}
+.contact{display:inline-block;margin:18px 12px}.case{display:grid;grid-template-columns:37% 1fr;gap:4%;align-items:center;margin:26px 0;padding:clamp(20px,3.2vw,48px);background:#d6e9dc;border-radius:22px}
+.case img{display:block;width:100%;border-radius:12px;box-shadow:0 12px 30px #2137211a;transition:transform .25s}
+.case img:hover{transform:translateY(-4px)}.warm{background:#efdecc}.case h3,.pitch h3{margin:18px 0 0;font-size:clamp(34px,4vw,56px);letter-spacing:-.05em}
+.case p{font-size:17px;color:#363a35}.pitch{padding:4vw 0 6vw}.pitch a{font-size:clamp(18px,3vw,32px);border-bottom:3px solid #fc5620}.pitch p{max-width:660px}
+@media(max-width:850px){.case{grid-template-columns:1fr;gap:24px}.case p{max-width:none}.pitch{padding:12px 0 42px}.contact{margin:20px 6px}}

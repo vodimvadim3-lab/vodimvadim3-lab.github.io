@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свет · Аренда фотостудии</title><link rel="stylesheet" href="suite.css">
+<body class="studio"><nav><strong>☼ свет.</strong><small id="mode"></small><a href="index.html#projects">← Портфолио</a></nav>
+<main><div class="heading"><h1>Забронировать студию</h1><a href="#agenda">Мои брони ↓</a></div>
+<div class="stack">
+<div class="rooms" id="rooms"></div>
+<div class="grid">
+<section class="box stack">
+<div class="row between"><h2 id="month"></h2><input aria-label="Начало недели" type="date" id="date"></div>
+<div class="days" id="days"></div>
+<div class="row between line"><h2>Начало съёмки</h2><select aria-label="Длительность" id="hours"><option value="1">1 час</option><option value="2" selected>2 часа</option><option value="3">3 часа</option><option value="4">4 часа</option></select></div>
+<div class="slots" id="slots"></div><small>Время студии · 09:00–21:00 · Занятые интервалы зачёркнуты</small>
+</section>
+<form class="box stack" id="order">
+<div class="row between"><h2 id="room"></h2><span class="tag">Минск</span></div>
+<p id="summary"></p>
+<label class="check"><input type="checkbox" id="gear">Комплект света · +30 BYN</label>
+<label>Имя или псевдоним<input autocomplete="off" id="client" placeholder="Например, Саша" required maxlength="60" pattern=".*\S.*"></label>
+<div class="row between line"><span>К оплате</span><strong class="big" id="total"></strong></div>
+<button class="primary" id="submit">Создать демо-бронь</button>
+<small>Учебная студия. Реальной записи и списания денег нет.</small>
+</form></div>
+<div id="status" class="notice" role="status"></div>
+<section class="box stack" id="agenda"><h2>Мои брони</h2><div id="list" class="stack"></div></section>
+</div></main><script src="studio.js"></script></body></html>

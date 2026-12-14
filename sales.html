@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Касса · Аналитика магазина</title><link rel="stylesheet" href="suite.css">
+<body><nav><strong>◩ касса</strong><small id="mode"></small><a href="index.html#projects">← Портфолио</a></nav>
+<main><div class="heading"><h1>Отчёт по продажам</h1><div class="row"><button id="sample">Пример</button><button class="primary" id="upload">↑ Загрузить CSV</button><input id="file" type="file" hidden accept=".csv,text/csv"></div></div>
+<div class="stack">
+<div class="row between" id="filters"><div class="row">
+<label>С даты<input type="date" id="from"></label><label>По дату<input type="date" id="to"></label>
+<label>Канал<select id="channel"></select></label></div>
+<button id="reset">Все данные ↺</button></div>
+<p class="hint"><a href="sample.csv" download>Скачать шаблон</a> · CSV в UTF-8, разделитель «;» · цена и себестоимость за единицу в BYN · до 5000 строк, 2 МБ</p>
+<div id="status" role="status" class="notice"></div>
+<div class="stats">
+<div class="box"><small>Выручка · BYN</small><div class="big" id="revenue"></div></div>
+<div class="box"><small>Валовая прибыль · BYN</small><div class="big" id="profit"></div></div>
+<div class="box"><small>Маржа</small><div class="big" id="margin"></div></div></div>
+<div class="grid">
+<section class="box stack"><div class="row between"><h2>Выручка по дням</h2><small id="point"></small></div><div id="plot"></div></section>
+<section class="box stack"><h2>Каналы продаж</h2><div id="shares" class="stack"></div></section>
+</div>
+<section class="box stack">
+<div class="row between"><h2>Товары</h2><div class="row"><select id="sort" aria-label="Сортировка"><option value="profit">По прибыли</option><option value="revenue">По выручке</option><option value="qty">По количеству</option></select><button id="download">CSV ↓</button><button id="print">Печать</button></div></div>
+<div class="scroll"><table><thead><tr><th>Товар</th><th>Шт.</th><th>Выручка</th><th>Прибыль</th><th>Маржа</th></tr></thead><tbody id="results"></tbody></table></div>
+<small>Валовая прибыль учитывает только себестоимость товара. Расходы на рекламу, логистику и налоги не включены.</small>
+</section>
+</div></main><script src="sales.js"></script></body></html>
